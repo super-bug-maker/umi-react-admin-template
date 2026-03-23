@@ -1,0 +1,38 @@
+.siderContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  :global(.ant-menu) {
+    flex: 1;
+    overflow-y: overlay; /* 优先使用 overlay，不占宽度 */
+    overflow-x: hidden;
+  }
+}
+
+/* 修复菜单展开收起动画时出现滚动条的问题 */
+:global(.ant-menu-inline-collapsed) {
+  width: 80px;
+  > .ant-menu-item,
+  > .ant-menu-submenu > .ant-menu-submenu-title {
+    padding: 0 32px !important;
+  }
+}
+
+:global(.ant-motion-collapse) {
+  overflow: hidden !important;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 2.5%);
+  }
+}

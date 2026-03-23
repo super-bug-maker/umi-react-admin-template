@@ -1,0 +1,176 @@
+.menu {
+  width: 100%;
+  color: rgba(0, 0, 0, 0.88);
+  background: #fff;
+  border-right: 1px solid rgba(5, 5, 5, 0.06);
+  overflow-y: auto;
+  overflow-x: hidden;
+  user-select: none;
+
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+}
+
+/* Popover 内的菜单样式 */
+.popupMenu {
+  min-width: 160px;
+  border-right: none; /* 移除右边框 */
+  
+  .menuItem,
+  .submenuTitle {
+    height: 38px;
+    line-height: 38px;
+    margin: 4px; /* 恢复 margin，让项之间有间距 */
+    border-radius: 6px; /* 圆角大一点 */
+  }
+}
+
+/* 覆盖 Antd Popover 默认的 padding */
+:global(.ant-popover-inner-content) {
+  padding: 4px 0 !important;
+}
+
+.menuPopup {
+  :global(.ant-popover-inner) {
+    padding: 4px 0;
+  }
+}
+
+.menuItem,
+.submenuTitle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin: 4px;
+  padding: 0 16px;
+  line-height: 40px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.3s, color 0.3s, padding 0.3s;
+
+  &:hover {
+    color: rgba(0, 0, 0, 0.88);
+    background-color: rgba(0, 0, 0, 0.06);
+  }
+
+  .icon {
+    min-width: 14px;
+    margin-right: 10px;
+    font-size: 14px;
+    transition: all 0.3s;
+  }
+
+  .title {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: opacity 0.3s;
+  }
+
+  .arrow {
+    font-size: 10px;
+    transition: transform 0.3s;
+    color: rgba(0, 0, 0, 0.45);
+
+    &.open {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.menuItem {
+  &.selected {
+    color: var(--menu-primary-color, #1677ff);
+    background-color: var(--menu-primary-bg, #e6f4ff);
+
+    &:hover {
+      color: var(--menu-primary-color, #1677ff);
+    }
+  }
+}
+
+.submenuTitle {
+  &.active {
+    color: var(--menu-primary-color, #1677ff);
+    
+    .arrow {
+      color: var(--menu-primary-color, #1677ff);
+    }
+  }
+}
+
+/* 动画核心：利用 Grid 实现 height auto transition */
+.submenuContent {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease-in-out;
+
+  &.open {
+    grid-template-rows: 1fr;
+  }
+
+  > div {
+    overflow: hidden;
+  }
+}
+
+/* 针对带有 .collapsed 类的具体 menuItem/submenuTitle */
+.menuItem.collapsed,
+.submenuTitle.collapsed {
+  padding: 0 !important; /* 强制覆盖 inline padding */
+  justify-content: center;
+
+  .icon {
+    margin-right: 0;
+    font-size: 16px;
+  }
+
+  .title,
+  .arrow {
+    display: none;
+  }
+}
+
+/* 当 menu 有 .showLabel 且处于 collapsed 状态时，覆盖上述 collapsed 样式 */
+.menu.showLabel {
+  .menuItem.collapsed,
+  .submenuTitle.collapsed {
+    flex-direction: column; /* 垂直布局 */
+    height: auto; /* 高度自适应 */
+    padding: 8px 4px !important; /* 上下给点 padding */
+    line-height: 1.2;
+
+    .icon {
+      margin-right: 0;
+      margin-bottom: 4px;
+      font-size: 18px; /* 图标稍微大一点 */
+    }
+
+    .title {
+      display: block; /* 显示标题 */
+      flex: initial; /* 不占用 flex 剩余空间 */
+      font-size: 12px;
+      transform: scale(0.9); /* 稍微缩小一点 */
+      text-align: center;
+      white-space: normal; /* 允许换行，如果太长的话 */
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.8;
+    }
+
+    .arrow {
+      display: none; /* 仍然隐藏箭头 */
+    }
+  }
+}
+
+/* 收起时隐藏所有子菜单 (仅针对主菜单) */
+.menu.collapsed:not(.popupMenu) .submenuContent {
+  display: none;
+}
